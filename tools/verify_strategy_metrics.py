@@ -86,8 +86,8 @@ def main():
     expected = payload.get("metric_count", 103)
     metrics = payload.get("metrics") or []
     problems = []
-    if payload.get("branch_id") != "PY-168":
-        problems.append("branch_id in manifest is not PY-168")
+    if payload.get("branch_id") != "PY-144":
+        problems.append("branch_id in manifest is not PY-144")
     if len(metrics) != expected:
         problems.append("manifest lists %d metrics, metric_count says %d"
                         % (len(metrics), expected))

@@ -1,4 +1,4 @@
-"""The Python 3.12 runtime lock.
+"""The Python 3.11 runtime lock.
 
 Fails on 3.11 AND on 3.13+, so a branch built or run against the wrong
 interpreter says so immediately instead of producing plausible numbers.
@@ -105,7 +105,7 @@ def test_pep696_type_param_defaults_do_not_compile():
         compile("type Listing[T = int] = list[T]", "<lock>", "exec")
     except SyntaxError:
         return
-    raise AssertionError("PEP 696 defaults compiled -- this is not Python 3.12")
+    raise AssertionError("PEP 696 defaults compiled -- this is not Python 3.11")
 
 
 def test_typing_typeis_is_not_available():

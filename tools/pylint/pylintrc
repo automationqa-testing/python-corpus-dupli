@@ -1,5 +1,5 @@
 [MAIN]
-py-version = 3.12
+py-version = 3.11
 ignore-paths = ^tests/.*$
 jobs = 1
 suggestion-mode = yes

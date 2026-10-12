@@ -1,7 +1,7 @@
 # Ruff, the alternative tool for the twelve Lint / Rule Violation metrics.
 # target-version must agree with .python-version, requires-python and every
 # trigger.yaml on this branch; full_check.py asserts that.
-target-version = "py312"
+target-version = "py311"
 line-length = 100
 src = ["packages/domain/src"]
 

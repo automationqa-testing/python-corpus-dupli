@@ -1,9 +1,9 @@
 {
-  "branchId": "PY-168",
-  "repository": "python-p312-165-168",
+  "branchId": "PY-144",
+  "repository": "python-p311-141-144",
   "language": "Python",
-  "pythonVersion": "3.12",
-  "pythonVersionVerified": "3.12.11",
+  "pythonVersion": "3.11",
+  "pythonVersionVerified": "3.11.13",
   "buildBackend": "poetry-core",
   "buildBackendVersion": "2.4.1",
   "buildBackendModule": "poetry.core.masonry.api",
@@ -30,7 +30,6 @@
   "toolsWired": 29,
   "toolsActive": 29,
   "toolsDark": 0,
-  "toolsDegraded": 1,
   "branchFunctional": true,
   "backendNote": "poetry-core 2.4.1 -- the current latest release. Being on the 2.x line, it emits PEP 621 [project] rather than [tool.poetry], which is what makes the poetry-core + uv pairing resolvable; the 1.x releases the older families were held to could not express that table and left two branches of the grid unlockable.",
   "packageManagerNote": "conda can create a python=3.9.23 environment from conda-forge, but conda.anaconda.org and repo.anaconda.com are 403 at this build host's egress proxy, so no solved lock could be produced here. environment.yml is complete and solves on the operator's machine.",
@@ -170,17 +169,7 @@
       "role": "primary",
       "pin": "beniget==0.5.0",
       "declaredFloor": ">=3.6",
-      "note": "beniget 0.5.0 declares >=3.6 and means it. Needs gast 0.7.0. DEGRADED on this family and only on this family: it has no visitor for the PEP 695 type-parameter nodes gast produces, so every use of a type parameter is reported as an unbound identifier. It parses, exits 0, and is wrong. See language/ and TRAPS-PY312.md #1.",
-      "status": "active-degraded",
-      "degradation": "beniget 0.5.0 has no visitor for the PEP 695 type-parameter nodes (TypeVar / ParamSpec / TypeVarTuple) that gast 0.7.0 produces, so it never binds a type parameter and reports every USE of one as an unbound identifier. gast parses the syntax correctly: this is a wrong answer, not a parse failure.",
-      "observable": "6 'unbound identifier' lines on stdout for language/version_features.py, all for the type parameter T, with exit 0. The same file with the generics removed produces none.",
-      "expectedFalsePositives": 6,
-      "expectedUnboundNames": [
-        "T"
-      ],
-      "target": "language/version_features.py",
-      "affectsMetrics": "Data Flow (beniget is the primary)",
-      "notAffected": "astroid, pylint, ruff, radon, lizard, vulture, bandit, semgrep, complexipy and pyan3 all read the same file correctly."
+      "note": "beniget 0.5.0 declares >=3.6 and means it. Needs gast 0.7.0."
     },
     {
       "tool": "PyDriller",
@@ -194,17 +183,17 @@
       "tool": "Ruff",
       "dir": "ruff",
       "role": "alternative",
-      "pin": "ruff==0.16.6",
+      "pin": "ruff==0.16.5",
       "declaredFloor": ">=3.7",
-      "note": "ruff 0.16.6 -- alternative for 19 of the 103 metrics. Dark on 3.6, live from 3.7 onward."
+      "note": "ruff 0.16.5 -- alternative for 19 of the 103 metrics. Dark on 3.6, live from 3.7 onward."
     },
     {
       "tool": "complexipy",
       "dir": "complexipy",
       "role": "alternative",
-      "pin": "complexipy==8.0.0",
+      "pin": "complexipy==7.0.1",
       "declaredFloor": ">=3.8",
-      "note": "complexipy 8.0.0 declares >=3.8. It is the alternative for all seven Cognitive Complexity metrics. The 8.0 major release DROPPED the `-mx` short flag that 7.x accepted; the runner uses `--max-complexity-allowed`. Second consecutive release to break this corpus's invocation -- 7.0.1 dropped `-o`."
+      "note": "complexipy 7.0.1 declares >=3.8. It is the alternative for all seven Cognitive Complexity metrics, which until this family had cognitive-ast as primary and no cross-check whatsoever."
     },
     {
       "tool": "symilar (pylint)",
@@ -296,40 +285,5 @@
     }
   ],
   "toolsInactive": [],
-  "toolsInactiveSilent": [],
-  "toolsActiveDegraded": [
-    {
-      "tool": "Beniget",
-      "dir": "beniget",
-      "role": "primary",
-      "pin": "beniget==0.5.0",
-      "declaredFloor": ">=3.6",
-      "note": "beniget 0.5.0 declares >=3.6 and means it. Needs gast 0.7.0. DEGRADED on this family and only on this family: it has no visitor for the PEP 695 type-parameter nodes gast produces, so every use of a type parameter is reported as an unbound identifier. It parses, exits 0, and is wrong. See language/ and TRAPS-PY312.md #1.",
-      "status": "active-degraded",
-      "degradation": "beniget 0.5.0 has no visitor for the PEP 695 type-parameter nodes (TypeVar / ParamSpec / TypeVarTuple) that gast 0.7.0 produces, so it never binds a type parameter and reports every USE of one as an unbound identifier. gast parses the syntax correctly: this is a wrong answer, not a parse failure.",
-      "observable": "6 'unbound identifier' lines on stdout for language/version_features.py, all for the type parameter T, with exit 0. The same file with the generics removed produces none.",
-      "expectedFalsePositives": 6,
-      "expectedUnboundNames": [
-        "T"
-      ],
-      "target": "language/version_features.py",
-      "affectsMetrics": "Data Flow (beniget is the primary)",
-      "notAffected": "astroid, pylint, ruff, radon, lizard, vulture, bandit, semgrep, complexipy and pyan3 all read the same file correctly."
-    }
-  ],
-  "prose": {
-    "additionalVersionsAllowed": {
-      "language/README.md": [
-        "3.6"
-      ]
-    },
-    "domainLanguageFloor": "3.6"
-  },
-  "languageFixture": {
-    "path": "language/",
-    "byteIdenticalAcrossFamilies": false,
-    "why": "The domain layer is byte-identical across every branch of every family and is therefore written to the Python 3.6 language subset. It can never contain syntax newer than that. language/version_features.py carries the syntax THIS interpreter introduced -- PEP 695 type parameters, PEP 698 @override, PEP 701 f-strings -- so the parser-based tools have a target the domain cannot provide. It is excluded from the byte-identical invariant by design.",
-    "introducedBy": "the 3.12 family",
-    "measured": "beniget's PEP 695 degradation; see toolsActiveDegraded"
-  }
+  "toolsInactiveSilent": []
 }

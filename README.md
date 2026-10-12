@@ -1,16 +1,19 @@
-﻿# orderlab -- PY_V312_POETRY_CONDA_MICRO
+﻿# orderlab -- PY_V312_POETRY_CONDA_MICRO_WB103_V02
 
-Order-pricing domain used as a white-box tool-evaluation fixture. One branch of
-the Python 3.12 family: 24 branches across 3 build backends, 4 package managers
-and 2 architectures. The domain layer is byte-identical on every branch, so any
-difference in tool output is attributable to the branch variables alone.
+Order-pricing domain used as a white-box tool-evaluation fixture. This
+workbench branch runs the **Python 3.11** poetry-core / conda / microservices
+cell (`PY-144`) and adds the **Testable Strategy Metrics Mapping v0.2**
+crosswalk (`strategy_metrics_python_v02.json`, 103 White Box Python metrics).
+
+The domain layer is byte-identical on every branch, so any difference in tool
+output is attributable to the branch variables alone.
 
 ## Branch variables
 
 | Variable | This branch |
 |---|---|
-| Branch | `PY_V312_POETRY_CONDA_MICRO` |
-| Python | 3.12.11 |
+| Branch | `PY_V312_POETRY_CONDA_MICRO_WB103_V02` |
+| Python | 3.11.13 |
 | Build backend | poetry-core 2.4.1 |
 | Backend metadata | pyproject [project] |
 | Package manager | conda (solver-resolved) |
@@ -26,7 +29,7 @@ difference in tool output is attributable to the branch variables alone.
 ## Supported tools
 
 29 tools are wired on this branch: 15 primary and 14 alternative, covering the
-103-metric white-box framework. **29 of them can run on Python 3.12;
+103-metric white-box framework. **29 of them can run on Python 3.11;
 0 cannot.**
 
 That is the measurement, not a defect. Every tool is pinned at its current
@@ -54,8 +57,8 @@ a skip that looks like a pass is the failure mode this corpus exists to expose.
 | `cosmic-ray` | primary | `cosmic-ray==8.7.0` | cosmic-ray 8.7.0 declares >=3.9. |
 | `Beniget` | primary | `beniget==0.5.0` | beniget 0.5.0 declares >=3.6 and means it. |
 | `PyDriller` | primary | `pydriller==2.10` | pydriller 2.10 works. |
-| `Ruff` | alternative | `ruff==0.16.6` | ruff 0.16.6 -- alternative for 19 of the 103 metrics. |
-| `complexipy` | alternative | `complexipy==8.0.0` | complexipy 8.0.0 declares >=3.8. |
+| `Ruff` | alternative | `ruff==0.16.5` | ruff 0.16.5 -- alternative for 19 of the 103 metrics. |
+| `complexipy` | alternative | `complexipy==7.0.1` | complexipy 7.0.1 declares >=3.8. |
 | `symilar (pylint)` | alternative | `pylint==4.0.8` | symilar ships inside pylint 4.0.8, so it arrives with it. |
 | `Opengrep` | alternative | _binary / stdlib_ | Standalone binary with its own parser. |
 | `Opengrep (taint mode)` | alternative | _binary / stdlib_ | Same binary, taint mode. |
@@ -73,43 +76,35 @@ a skip that looks like a pass is the failure mode this corpus exists to expose.
 
 _(none)_
 
-**No tool on this branch lies about its own support -- but one
-lies about its results.** `beniget` 0.5.0 installs, imports, runs, exits 0 and
-produces a report in which every use of a PEP 695 type parameter appears as an
-unbound identifier. Declared support, importability and exit status are all
-clean; the output is wrong. `dataset.json` records it as `active-degraded`,
-a status this corpus did not need before this family.
+**No tool on this branch lies about itself,** and none has since
+3.9. Every distribution that installs also imports, and every one that imports
+also runs when invoked -- which is the only level of evidence this corpus
+accepts. `crosshair-tool` still declares `>=3.8` while its real floor is 3.9;
+that claim is simply no longer load-bearing this far up.
 
 ### What moved since the earlier families
 
-| | 3.6 | 3.7 | 3.8 | 3.9 | 3.10 | 3.11 | 3.12 |
-|---|---|---|---|---|---|---|---|
-| Tools running | 5 | 7 | 12 | 16 | 29 | 29 | **29** |
-| Silent liars | 2 | 1 | 1 | 0 | 0 | 0 | **0** |
-| Degraded (runs, wrong) | 0 | 0 | 0 | 0 | 0 | 0 | **1** |
-| Branches that build | 12/24 | 12/24 | 22/24 | 24/24 | 24/24 | 24/24 | **24/24** |
-| PEP 621 `[project]` | 0 | 8 | 16 | 24 | 24 | 24 | **24** |
-| Infra pins at latest | none | none | uv | uv, wheel | all 7 | all 7 | **all 7** |
+| | 3.6 | 3.7 | 3.8 | 3.9 | 3.10 | 3.11 |
+|---|---|---|---|---|---|---|
+| Tools running | 5 | 7 | 12 | 16 | 29 | **29** |
+| Silent liars | 2 | 1 | 1 | 0 | 0 | **0** |
+| Branches that build | 12/24 | 12/24 | 22/24 | 24/24 | 24/24 | **24/24** |
+| PEP 621 `[project]` | 0 | 8 | 16 | 24 | 24 | **24** |
+| Infra pins at latest | none | none | uv | uv, wheel | all 7 | **all 7** |
 
-- **Two tool pins moved, and they are the first to move for a
-  reason that is not the interpreter.** `ruff` 0.16.5 to 0.16.6 and
-  `complexipy` 7.0.1 to **8.0.0** -- both simply released between the 3.11
-  build and this one. The policy is to re-resolve every pin live, never carry
-  one forward, so 3.12 is not a third member of the 3.10/3.11 matched pair.
-- **complexipy 8.0.0 dropped the `-mx` short flag.** The 3.11 family's
-  invocation exits 2 here with `tip: to pass '-m' as a value, use '-- -m'`.
-  Second consecutive complexipy release to break this corpus's command line;
-  7.0.1 dropped `-o`. The runner now uses `--max-complexity-allowed`.
-- **`language/` is new**, and it is not part of the byte-identical invariant.
-  The domain is held to the 3.6 language subset so it can be identical across
-  every family; `language/version_features.py` carries PEP 695, PEP 698 and
-  PEP 701 so the parser-based tools have something newer than 3.6 to read.
-- **beniget is degraded, and only here.** No visitor for the type-parameter
-  nodes gast produces, so every use of a type parameter is reported as an
-  unbound identifier -- exit 0, wrong output. Every other parser-based tool in
-  the roster handles PEP 695 correctly.
-- **Nothing else moved.** The infrastructure is at latest for the third family
-  running, all 24 branches build, and the roster is unchanged at 29.
+- **Nothing in the roster moved.** 29 tools ran on 3.10 and 29 run
+  here; no pin was bumped, rolled back or newly excluded. The tool axis
+  converged at 3.10 and has stopped.
+- **Nothing in the infrastructure moved either.** setuptools, poetry-core,
+  uv_build, wheel, pip, poetry and pytest are all at latest on both families.
+- **`tomllib` is stdlib from here (PEP 680).** `Tool Triggering (Synthetic Data)/full_check.py` has
+  carried a hand-written line scanner since 3.6 for the interpreters with no
+  TOML parser; on this family the real parser runs, and the checker prints
+  which of the two paths it took.
+- **Three transitives differ from 3.10 despite identical declarations:**
+  `async-timeout` 5.0.1 is resolved on 3.10 and absent here (it backports
+  `asyncio.timeout`, stdlib from 3.11), `rpds-py` moves 0.30.0 to 2026.6.3 and
+  `stevedore` 5.8.0 to 5.9.1. Declared-identical is not resolved-identical.
 
 ## Build
 
@@ -138,7 +133,7 @@ python -c "from pricing_service import quote; print(quote('gold', 600, 'retail',
 
 ```
 make test         # pytest 9.1.1
-make check        # tools/full_check.py -- cross-file consistency audit
+make check        # Tool Triggering (Synthetic Data)/full_check.py -- cross-file consistency audit
 ```
 
 pytest is pinned at 9.1.1, which is its current latest
@@ -150,13 +145,12 @@ branch.
 ## Workspace layout
 
 ```
-python-corpus/  (PY_V312_POETRY_CONDA_MICRO)
+python-corpus/  (PY_V311_POETRY_CONDA_MICRO)
 |-- .github/  (1 files)
-|-- language/  (2 files)
 |-- packages/  (23 files)
 |-- services/  (6 files)
 |-- tests/  (7 files)
-|-- tools/  (wired tool runners + integration)
+|-- Tool Triggering (Synthetic Data)/  (76 files)
 |-- .editorconfig
 |-- .gitignore
 |-- .python-version
@@ -189,7 +183,7 @@ differently is telling you about its source model, not about the code.
 ## Tool test-data folders
 
 Three sibling folders sit at the repo root, alongside this branch's own
-`tools/` (above).
+`Tool Triggering (Synthetic Data)/` (above).
 
 ### `Tool Triggering (Tool Github Test data)/`
 Each of the 28 tool subfolders is that tool's own real upstream test suite,
@@ -227,9 +221,9 @@ floor, its measured status on this interpreter and what a working run should
 find. Run one tool directly, or all of them:
 
 ```
-bash tools/radon/run_radon.sh
-python tools/tool_integration.py --run
-python tools/tool_integration.py --verify
+bash "Tool Triggering (Synthetic Data)/radon/run_radon.sh"
+python "Tool Triggering (Synthetic Data)/tool_integration.py" --run
+python "Tool Triggering (Synthetic Data)/tool_integration.py" --verify
 ```
 
 `--run` distinguishes three outcomes: a tool that ran, a tool that skipped for
@@ -257,10 +251,11 @@ The duplicate pair also co-changes three times in the git history, so a
 change-coupling tool and a duplication tool should agree on it.
 
 The five planted pins carry 45 live advisories between them,
-confirmed against the PyPI JSON API on 3 September 2026. The planted set is unchanged from 3.10 and 3.11 -- `urllib3`
-2.2.2 and `paramiko` 2.10.1, both moved at 3.10 for reasons unrelated to the
-interpreter -- so the SCA metrics are directly comparable across those three
-families.
+confirmed against the PyPI JSON API on 3 September 2026. The planted set is **not** identical to the families below
+3.10: `urllib3` moved 2.0.6 to 2.2.2 because dulwich requires `>=2.2.2`, and
+`paramiko` 2.4.1 to 2.10.1 because 2.4.1 imports `collections.MutableMapping`,
+removed in 3.10. The 3.10 and 3.11 families share the set exactly, so the SCA
+metrics are directly comparable across those two.
 
 `six` sits beside them in a clearly separated support section — paramiko
 2.10.1 imports it without declaring it, and cryptography 42 no

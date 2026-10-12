@@ -2,9 +2,9 @@
 tool: Semgrep OSS
 dir: semgrep
 role: primary
-branch: PY-168
-python_version: "3.12"
-python_version_verified: "3.12.11"
+branch: PY-144
+python_version: "3.11"
+python_version_verified: "3.11.13"
 pin: semgrep==1.176.0
 declared_floor: ">=3.10"
 status: active

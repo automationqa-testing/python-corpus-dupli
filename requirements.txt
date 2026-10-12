@@ -1,9 +1,9 @@
-# Platform coverage-py bootstrap for branch PY-168 (PY_V312_POETRY_CONDA_MICRO).
+# Platform coverage-py bootstrap for branch PY-144 (PY_V312_POETRY_CONDA_MICRO).
 #
 # wb-cpu-worker coverage_py_runner prefers this file over `pip install .` when
 # both requirements.txt and pyproject.toml exist. That avoids failing the root
-# package install when the worker interpreter is Python 3.12.x but not exactly
-# the branch pin 3.12.11 (requires-python = "==3.12.11" in pyproject.toml).
+# package install when the worker interpreter is Python 3.11.x but not exactly
+# the branch pin 3.11.13 (requires-python = "==3.11.13" in pyproject.toml).
 #
 # orderlab is imported via tests/conftest.py (packages/domain/src on sys.path);
 # runtime pins match requirements-runtime.txt. Tool pins here mirror the

@@ -2,9 +2,9 @@
 tool: diff-cover
 dir: diff-cover
 role: alternative
-branch: PY-168
-python_version: "3.12"
-python_version_verified: "3.12.11"
+branch: PY-144
+python_version: "3.11"
+python_version_verified: "3.11.13"
 pin: diff-cover==10.5.1
 declared_floor: ">=3.10"
 status: active

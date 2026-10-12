@@ -3,8 +3,8 @@
   "sheet": "White Box",
   "language_column": "Python",
   "metric_count": 103,
-  "branch": "PY_V312_POETRY_CONDA_MICRO",
-  "branch_id": "PY-168",
+  "branch": "PY_V312_POETRY_CONDA_MICRO_WB103_V02",
+  "branch_id": "PY-144",
   "metrics": [
     {
       "workbook": "Testable_Strategy_Metrics_Mapping_v0.2",

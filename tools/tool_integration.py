@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Tool integration entry point for branch PY-168.
+"""Tool integration entry point for branch PY-144.
 
   python tools/tool_integration.py            banner
   python tools/tool_integration.py --verify   check every tool is wired
@@ -99,7 +99,7 @@ def load_dataset():
 def banner():
     data = load_dataset()
     print("=" * 78)
-    print("  PY-168  --  Microservices  --  Python 3.12 (3.12.11)")
+    print("  PY-144  --  Microservices  --  Python 3.11 (3.11.13)")
     print("=" * 78)
     print("  build backend  : poetry-core 2.4.1   (pyproject [project])")
     print("  package manager: conda (solver-resolved)")
@@ -182,7 +182,7 @@ def run_all():
     print("  not installed : %2d  %s" % (len(absent), " ".join(sorted(absent))))
     print("  failed        : %2d  %s" % (len(failed), " ".join(sorted(failed))))
     print("=" * 78)
-    print("  skipped   = cannot run on Python 3.12. Recorded in dataset.json. The measurement.")
+    print("  skipped   = cannot run on Python 3.11. Recorded in dataset.json. The measurement.")
     print("  not installed = a standalone binary absent from THIS host. A setup gap.")
 
     if failed:
@@ -191,7 +191,7 @@ def run_all():
     if absent:
         print("INCOMPLETE  these tools are recorded ACTIVE but are not installed here: %s"
               % " ".join(sorted(absent)))
-        print("            See tools/<name>/INSTALL.md. Not a Python 3.12 finding.")
+        print("            See tools/<name>/INSTALL.md. Not a Python 3.11 finding.")
         return 1
     missing_active = sorted(expected_active - set(ran))
     if missing_active:
@@ -208,7 +208,7 @@ def run_all():
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Tool integration for PY-168")
+    parser = argparse.ArgumentParser(description="Tool integration for PY-144")
     parser.add_argument("--verify", action="store_true")
     parser.add_argument("--run", action="store_true")
     args = parser.parse_args()

@@ -1,7 +1,7 @@
-# Resolved lockfile for branch PY-168.
+# Resolved lockfile for branch PY-144.
 #
 # Produced by installing requirements-runtime.txt and
-# requirements-dev.txt into a real CPython 3.12.11 virtualenv with
+# requirements-dev.txt into a real CPython 3.11.13 virtualenv with
 # pip 26.2.1 and running `pip freeze`. Every version here is what pip
 # ACTUALLY chose on that interpreter.
 #

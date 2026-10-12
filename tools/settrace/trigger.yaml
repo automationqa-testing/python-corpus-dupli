@@ -2,9 +2,9 @@
 tool: sys.settrace driver (stdlib)
 dir: settrace
 role: alternative
-branch: PY-168
-python_version: "3.12"
-python_version_verified: "3.12.11"
+branch: PY-144
+python_version: "3.11"
+python_version_verified: "3.11.13"
 pin: null   # not a PyPI distribution on this branch
 declared_floor: null   # distribution declares no Requires-Python
 status: active

@@ -1,4 +1,4 @@
-# Runtime pins for branch PY-168. Every one is genuinely imported by
+# Runtime pins for branch PY-144. Every one is genuinely imported by
 # packages/domain/src/orderlab/platform/integrations.py -- a planted pin nothing imports
 # produces a manifest-versus-source disagreement that is not a tool
 # defect. Advisory counts confirmed live via the PyPI JSON API on

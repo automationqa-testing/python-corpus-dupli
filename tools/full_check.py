@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Cross-file consistency audit for branch PY-168.
+"""Cross-file consistency audit for branch PY-144.
 
 Every rule here exists because violating it produced a wrong result somewhere
 in this corpus or its TypeScript sibling. Two in particular:
@@ -575,7 +575,7 @@ def main():
         except Exception as exc:            # a rule that crashes is a FAIL, not a pass
             fail("rule %s crashed: %s: %s" % (rule.__name__, type(exc).__name__, exc))
 
-    print("full_check PY-168: %d rule groups" % CHECKS[0])
+    print("full_check PY-144: %d rule groups" % CHECKS[0])
     if PROBLEMS:
         for problem in PROBLEMS:
             print("FAIL  " + problem)
